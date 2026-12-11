@@ -1,0 +1,292 @@
+:root {
+  --bg-cream: #FAF8F3;
+  --bg-card: #FFFFFF;
+  --ink: #18181B;
+  --ink-muted: #52525B;
+  --border: #18181B;
+  --marigold: #FFB703;
+  --saffron: #FB8500;
+  --chilli: #EF4444;
+  --auto-green: #10B981;
+  --paragon-blue: #3B82F6;
+  --dd-purple: #8B5CF6;
+  --chai-pink: #EC4899;
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Tactile Neal.fun-meets-Desi-Pop button & card system */
+.toy-card {
+  background: var(--bg-card);
+  border: 2.5px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 5px 0 var(--border);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toy-card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 var(--border);
+}
+
+.toy-card-interactive:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--border);
+}
+
+.toy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  border: 2.5px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 22px;
+  font-size: 1rem;
+  color: var(--ink);
+  background: #FFFFFF;
+  box-shadow: 0 4px 0 var(--border);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+}
+
+.toy-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--border);
+}
+
+.toy-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.toy-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.toy-btn-primary {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+.toy-btn-danger {
+  background: var(--chilli);
+  color: #FFFFFF;
+}
+
+.toy-btn-success {
+  background: var(--auto-green);
+  color: #FFFFFF;
+}
+
+.toy-btn-blue {
+  background: var(--paragon-blue);
+  color: #FFFFFF;
+}
+
+.toy-btn-dark {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+/* Subtle dot pattern background */
+.bg-dots {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.08) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+}
+
+/* Keyframe Animations */
+@keyframes popIn {
+  0% { transform: scale(0.75); opacity: 0; }
+  70% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-10px) rotate(-1deg); }
+  36% { transform: translateX(10px) rotate(1deg); }
+  54% { transform: translateX(-7px) rotate(-0.6deg); }
+  72% { transform: translateX(7px) rotate(0.6deg); }
+  88% { transform: translateX(-3px); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes pulseFast {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes spinChappal {
+  0% { transform: rotate(0deg) scale(0.95); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(0.95); }
+}
+
+@keyframes bubbleRise {
+  0% { transform: translateY(10px) scale(0.7); opacity: 0; }
+  40% { opacity: 0.9; }
+  100% { transform: translateY(-28px) scale(1.15); opacity: 0; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes flameFlicker {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+  50% { transform: scaleY(1.18) scaleX(0.92); opacity: 1; }
+}
+
+@keyframes confettiDrop {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(120px) rotate(320deg); opacity: 0; }
+}
+
+.animate-pop {
+  animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-shake {
+  animation: shake 0.42s ease-in-out;
+}
+
+.animate-float {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 0.35s ease-in-out infinite;
+}
+
+.animate-pulse-fast {
+  animation: pulseFast 0.45s ease-in-out infinite;
+}
+
+.animate-chappal {
+  animation: spinChappal 0.42s linear infinite;
+}
+
+/* Custom Range Slider for TV Antenna */
+input[type='range'].desi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  border-radius: 999px;
+  background: #E4E4E7;
+  border: 2.5px solid var(--ink);
+  outline: none;
+}
+
+input[type='range'].desi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--marigold);
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  cursor: grab;
+}
+
+input[type='range'].desi-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.08);
+}
+
+input[type='range'].desi-slider::-moz-range-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--marigold);
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  cursor: grab;
+}
+
+/* Layout helpers */
+.container {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.ticker-wrap {
+  overflow: hidden;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  background: var(--marigold);
+  padding: 7px 0;
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: inline-flex;
+  gap: 28px;
+  animation: marquee 28s linear infinite;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+}
+
+.stage-frame {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border: 3px solid var(--ink);
+  border-radius: 26px;
+  box-shadow: 0 8px 0 var(--ink);
+  overflow: hidden;
+  position: relative;
+}
+
+@media (max-width: 560px) {
+  .container {
+    padding: 0 14px;
+  }
+  .stage-frame {
+    border-radius: 20px;
+    box-shadow: 0 6px 0 var(--ink);
+  }
+}
